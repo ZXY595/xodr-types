@@ -150,6 +150,22 @@ impl GeneratedCode {
             lines.push(line.to_string());
         }
 
+        for index in 0..lines.len().saturating_sub(1) {
+            let attr = lines[index].trim();
+            let field = lines[index + 1].trim();
+
+            if attr.starts_with("#[cfg_attr(feature = \"serde\", serde(")
+                && attr.contains("default")
+                && field.starts_with("pub ")
+                && field.contains("Option<")
+            {
+                lines[index] = lines[index].replace(
+                    "serde(",
+                    "serde(skip_serializing_if = \"Option::is_none\", ",
+                );
+            }
+        }
+
         self.0 = lines
             .join("\n")
             .replace(
