@@ -25,7 +25,14 @@ pub struct OpenDriveElementType {
     pub junction_group: ::std::vec::Vec<TJunctionGroup>,
     #[cfg_attr(feature = "serde", serde(default, rename = "station"))]
     pub station: ::std::vec::Vec<TStation>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -895,13 +902,26 @@ pub enum TBool {
 pub struct TController {
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@sequence"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@sequence")
+    )]
     pub sequence: ::core::option::Option<::core::primitive::usize>,
     #[cfg_attr(feature = "serde", serde(default, rename = "control"))]
     pub control: ::std::vec::Vec<TControllerControl>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -913,9 +933,19 @@ pub struct TController {
 pub struct TControllerControl {
     #[cfg_attr(feature = "serde", serde(rename = "@signalId"))]
     pub signal_id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -925,9 +955,15 @@ pub struct TControllerControl {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TDataQuality {
-    #[cfg_attr(feature = "serde", serde(default, rename = "error"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "error")
+    )]
     pub error: ::core::option::Option<TDataQualityError>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "rawData"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "rawData")
+    )]
     pub raw_data: ::core::option::Option<TDataQualityRawData>,
 }
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
@@ -949,11 +985,25 @@ pub struct TDataQualityRawData {
     pub date: ::std::string::String,
     #[cfg_attr(feature = "serde", serde(rename = "@source"))]
     pub source: EDataQualityRawDataSource,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@sourceComment"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@sourceComment"
+        )
+    )]
     pub source_comment: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@postProcessing"))]
     pub post_processing: EDataQualityRawDataPostProcessing,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@postProcessingComment"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@postProcessingComment"
+        )
+    )]
     pub post_processing_comment: ::core::option::Option<::std::string::String>,
 }
 pub type TGrEqZero = ::core::primitive::f64;
@@ -978,41 +1028,95 @@ pub struct THeader {
     pub rev_major: ::core::primitive::i32,
     #[cfg_attr(feature = "serde", serde(rename = "@revMinor"))]
     pub rev_minor: ::core::primitive::i32,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@version"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@version")
+    )]
     pub version: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@date"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@date")
+    )]
     pub date: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@north"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@north")
+    )]
     pub north: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@south"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@south")
+    )]
     pub south: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@east"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@east")
+    )]
     pub east: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@west"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@west")
+    )]
     pub west: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@vendor"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@vendor")
+    )]
     pub vendor: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "geoReference"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "geoReference"
+        )
+    )]
     pub geo_reference: ::core::option::Option<THeaderGeoReference>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "offset"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "offset")
+    )]
     pub offset: ::core::option::Option<THeaderOffset>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "license"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "license")
+    )]
     pub license: ::core::option::Option<TLicense>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
     #[cfg_attr(feature = "serde", serde(default, rename = "userData"))]
     pub user_data: ::std::vec::Vec<TUserData>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "defaultRegulations"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "defaultRegulations"
+        )
+    )]
     pub default_regulations: ::core::option::Option<THeaderDefaultRegulations>,
 }
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct THeaderGeoReference {
-    #[cfg_attr(feature = "serde", serde(default, rename = "$text"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "$text")
+    )]
     pub text: ::core::option::Option<::std::string::String>,
 }
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
@@ -1026,7 +1130,14 @@ pub struct THeaderOffset {
     pub z: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@hdg"))]
     pub hdg: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1042,7 +1153,14 @@ pub struct THeaderDefaultRegulations {
     pub signal_regulations: ::std::vec::Vec<THeaderSignalRegulation>,
     #[cfg_attr(feature = "serde", serde(rename = "_OpenDriveElement"))]
     pub open_drive_element: OpenDriveElement,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1052,35 +1170,64 @@ pub struct THeaderDefaultRegulations {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct THeaderRoadRegulation {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<ERoadType>,
     #[cfg_attr(feature = "serde", serde(rename = "_OpenDriveElement"))]
     pub open_drive_element: OpenDriveElement,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
     #[cfg_attr(feature = "serde", serde(default, rename = "userData"))]
     pub user_data: ::std::vec::Vec<TUserData>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "semantics"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "semantics")
+    )]
     pub semantics: ::core::option::Option<TSignalsSemantics>,
 }
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct THeaderSignalRegulation {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@subtype"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@subtype")
+    )]
     pub subtype: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "_OpenDriveElement"))]
     pub open_drive_element: OpenDriveElement,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
     #[cfg_attr(feature = "serde", serde(default, rename = "userData"))]
     pub user_data: ::std::vec::Vec<TUserData>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "semantics"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "semantics")
+    )]
     pub semantics: ::core::option::Option<TSignalsSemantics>,
 }
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
@@ -1092,7 +1239,10 @@ pub struct TInclude {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TJunction {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
@@ -1100,7 +1250,10 @@ pub struct TJunction {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TJunctionGroup {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
@@ -1108,7 +1261,14 @@ pub struct TJunctionGroup {
     pub type_: EJunctionGroupType,
     #[cfg_attr(feature = "serde", serde(default, rename = "junctionReference"))]
     pub junction_reference: ::std::vec::Vec<TJunctionGroupJunctionReference>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1120,7 +1280,14 @@ pub struct TJunctionGroup {
 pub struct TJunctionGroupJunctionReference {
     #[cfg_attr(feature = "serde", serde(rename = "@junction"))]
     pub junction: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1132,7 +1299,14 @@ pub struct TJunctionGroupJunctionReference {
 pub struct TJunctionBoundary {
     #[cfg_attr(feature = "serde", serde(default, rename = "segment"))]
     pub segment: ::std::vec::Vec<TJunctionBoundarySegment>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1142,9 +1316,19 @@ pub struct TJunctionBoundary {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TJunctionBoundarySegment {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roadId"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@roadId")
+    )]
     pub road_id: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1154,19 +1338,60 @@ pub struct TJunctionBoundarySegment {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TJunctionBoundarySegmentJoint {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roadId"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@roadId")
+    )]
     pub road_id: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<EJunctionSegmentType>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@contactPoint"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@contactPoint"
+        )
+    )]
     pub contact_point: ::core::option::Option<TGrEqZeroOrContactPoint>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@jointLaneStart"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@jointLaneStart"
+        )
+    )]
     pub joint_lane_start: ::core::option::Option<::core::primitive::i32>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@jointLaneEnd"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@jointLaneEnd"
+        )
+    )]
     pub joint_lane_end: ::core::option::Option<::core::primitive::i32>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@transitionLength"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@transitionLength"
+        )
+    )]
     pub transition_length: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1176,17 +1401,43 @@ pub struct TJunctionBoundarySegmentJoint {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TJunctionBoundarySegmentLane {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roadId"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@roadId")
+    )]
     pub road_id: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<EJunctionSegmentType>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@boundaryLane"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@boundaryLane"
+        )
+    )]
     pub boundary_lane: ::core::option::Option<::core::primitive::i32>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@sStart"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@sStart")
+    )]
     pub s_start: ::core::option::Option<TGrEqZeroOrContactPoint>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@sEnd"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@sEnd")
+    )]
     pub s_end: ::core::option::Option<TGrEqZeroOrContactPoint>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1196,11 +1447,17 @@ pub struct TJunctionBoundarySegmentLane {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TJunctionCommon {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<EJunctionType>,
     #[cfg_attr(feature = "serde", serde(default, rename = "connection"))]
     pub connection: ::std::vec::Vec<TJunctionConnectionCommon>,
@@ -1210,17 +1467,43 @@ pub struct TJunctionCommon {
     pub priority: ::std::vec::Vec<TJunctionPriority>,
     #[cfg_attr(feature = "serde", serde(default, rename = "controller"))]
     pub controller: ::std::vec::Vec<TJunctionController>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "surface"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "surface")
+    )]
     pub surface: ::core::option::Option<TRoadSurface>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "planView"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "planView")
+    )]
     pub plan_view: ::core::option::Option<TRoadPlanView>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "objects"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "objects")
+    )]
     pub objects: ::core::option::Option<TRoadObjects>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "boundary"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "boundary")
+    )]
     pub boundary: ::core::option::Option<TJunctionBoundary>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "elevationGrid"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "elevationGrid"
+        )
+    )]
     pub elevation_grid: ::core::option::Option<TJunctionElevationGrid>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1232,13 +1515,34 @@ pub struct TJunctionCommon {
 pub struct TJunctionConnection {
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@incomingRoad"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@incomingRoad"
+        )
+    )]
     pub incoming_road: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@contactPoint"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@contactPoint"
+        )
+    )]
     pub contact_point: ::core::option::Option<EContactPoint>,
     #[cfg_attr(feature = "serde", serde(default, rename = "laneLink"))]
     pub lane_link: ::std::vec::Vec<TJunctionConnectionLaneLink>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1250,15 +1554,43 @@ pub struct TJunctionConnection {
 pub struct TJunctionConnectionCommon {
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@incomingRoad"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@incomingRoad"
+        )
+    )]
     pub incoming_road: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@contactPoint"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@contactPoint"
+        )
+    )]
     pub contact_point: ::core::option::Option<EContactPoint>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@connectingRoad"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@connectingRoad"
+        )
+    )]
     pub connecting_road: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(default, rename = "laneLink"))]
     pub lane_link: ::std::vec::Vec<TJunctionConnectionLaneLink>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1270,15 +1602,43 @@ pub struct TJunctionConnectionCommon {
 pub struct TJunctionConnectionDirect {
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@incomingRoad"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@incomingRoad"
+        )
+    )]
     pub incoming_road: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@contactPoint"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@contactPoint"
+        )
+    )]
     pub contact_point: ::core::option::Option<EContactPoint>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@linkedRoad"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@linkedRoad"
+        )
+    )]
     pub linked_road: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(default, rename = "laneLink"))]
     pub lane_link: ::std::vec::Vec<TJunctionConnectionLaneLink>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1292,13 +1652,37 @@ pub struct TJunctionConnectionLaneLink {
     pub from: ::core::primitive::i32,
     #[cfg_attr(feature = "serde", serde(rename = "@to"))]
     pub to: ::core::primitive::i32,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@overlapZone"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@overlapZone"
+        )
+    )]
     pub overlap_zone: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@fromLayer"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@fromLayer"
+        )
+    )]
     pub from_layer: ::core::option::Option<ELayerType>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@toLayer"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@toLayer")
+    )]
     pub to_layer: ::core::option::Option<ELayerType>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1310,17 +1694,45 @@ pub struct TJunctionConnectionLaneLink {
 pub struct TJunctionConnectionVirtual {
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@incomingRoad"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@incomingRoad"
+        )
+    )]
     pub incoming_road: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@contactPoint"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@contactPoint"
+        )
+    )]
     pub contact_point: ::core::option::Option<EContactPoint>,
     #[cfg_attr(feature = "serde", serde(rename = "@type"))]
     pub type_: EConnectionType,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@connectingRoad"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@connectingRoad"
+        )
+    )]
     pub connecting_road: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(default, rename = "laneLink"))]
     pub lane_link: ::std::vec::Vec<TJunctionConnectionLaneLink>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1336,9 +1748,23 @@ pub struct TJunctionConnectionVirtual {
 pub struct TJunctionConnectionVirtualDefault {
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@incomingRoad"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@incomingRoad"
+        )
+    )]
     pub incoming_road: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@contactPoint"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@contactPoint"
+        )
+    )]
     pub contact_point: ::core::option::Option<EContactPoint>,
     #[cfg_attr(
         feature = "serde",
@@ -1348,11 +1774,25 @@ pub struct TJunctionConnectionVirtualDefault {
         )
     )]
     pub type_: EConnectionType,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@connectingRoad"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@connectingRoad"
+        )
+    )]
     pub connecting_road: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(default, rename = "laneLink"))]
     pub lane_link: ::std::vec::Vec<TJunctionConnectionLaneLink>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1370,11 +1810,24 @@ impl TJunctionConnectionVirtualDefault {
 pub struct TJunctionController {
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@sequence"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@sequence")
+    )]
     pub sequence: ::core::option::Option<::core::primitive::usize>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1384,19 +1837,50 @@ pub struct TJunctionController {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TJunctionCrossPath {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@crossingRoad"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@crossingRoad"
+        )
+    )]
     pub crossing_road: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@id"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@id")
+    )]
     pub id: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roadAtEnd"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@roadAtEnd"
+        )
+    )]
     pub road_at_end: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roadAtStart"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@roadAtStart"
+        )
+    )]
     pub road_at_start: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "startLaneLink"))]
     pub start_lane_link: TJunctionCrossPathLaneLink,
     #[cfg_attr(feature = "serde", serde(rename = "endLaneLink"))]
     pub end_lane_link: TJunctionCrossPathLaneLink,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1406,13 +1890,29 @@ pub struct TJunctionCrossPath {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TJunctionCrossPathLaneLink {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@s"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@s")
+    )]
     pub s: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@from"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@from")
+    )]
     pub from: ::core::option::Option<::core::primitive::i32>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@to"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@to")
+    )]
     pub to: ::core::option::Option<::core::primitive::i32>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1422,11 +1922,17 @@ pub struct TJunctionCrossPathLaneLink {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TJunctionCrossing {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<EJunctionType>,
     #[cfg_attr(feature = "serde", serde(default, rename = "roadSection"))]
     pub road_section: ::std::vec::Vec<TJunctionRoadSection>,
@@ -1434,13 +1940,29 @@ pub struct TJunctionCrossing {
     pub priority: ::std::vec::Vec<TJunctionPriority>,
     #[cfg_attr(feature = "serde", serde(default, rename = "controller"))]
     pub controller: ::std::vec::Vec<TJunctionController>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "surface"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "surface")
+    )]
     pub surface: ::core::option::Option<TRoadSurface>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "planView"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "planView")
+    )]
     pub plan_view: ::core::option::Option<TRoadPlanView>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "objects"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "objects")
+    )]
     pub objects: ::core::option::Option<TRoadObjects>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1450,11 +1972,17 @@ pub struct TJunctionCrossing {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TJunctionDirect {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<EJunctionType>,
     #[cfg_attr(feature = "serde", serde(default, rename = "connection"))]
     pub connection: ::std::vec::Vec<TJunctionConnectionDirect>,
@@ -1462,13 +1990,29 @@ pub struct TJunctionDirect {
     pub priority: ::std::vec::Vec<TJunctionPriority>,
     #[cfg_attr(feature = "serde", serde(default, rename = "controller"))]
     pub controller: ::std::vec::Vec<TJunctionController>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "surface"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "surface")
+    )]
     pub surface: ::core::option::Option<TRoadSurface>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "planView"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "planView")
+    )]
     pub plan_view: ::core::option::Option<TRoadPlanView>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "objects"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "objects")
+    )]
     pub objects: ::core::option::Option<TRoadObjects>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1478,13 +2022,30 @@ pub struct TJunctionDirect {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TJunctionElevationGrid {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@sStart"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@sStart")
+    )]
     pub s_start: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@gridSpacing"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@gridSpacing"
+        )
+    )]
     pub grid_spacing: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(default, rename = "elevation"))]
     pub elevation: ::std::vec::Vec<TJunctionElevationGridElevation>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1494,13 +2055,29 @@ pub struct TJunctionElevationGrid {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TJunctionElevationGridElevation {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@left"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@left")
+    )]
     pub left: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@center"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@center")
+    )]
     pub center: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@right"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@right")
+    )]
     pub right: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1519,9 +2096,23 @@ pub struct TJunctionPredecessorSuccessor {
     pub element_id: ::std::string::String,
     #[cfg_attr(feature = "serde", serde(rename = "@elementS"))]
     pub element_s: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@elementDir"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@elementDir"
+        )
+    )]
     pub element_dir: ::core::option::Option<EElementDir>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1535,7 +2126,14 @@ pub struct TJunctionPriority {
     pub high: ::std::string::String,
     #[cfg_attr(feature = "serde", serde(rename = "@low"))]
     pub low: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1545,15 +2143,34 @@ pub struct TJunctionPriority {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TJunctionRoadSection {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@id"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@id")
+    )]
     pub id: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roadId"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@roadId")
+    )]
     pub road_id: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@sStart"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@sStart")
+    )]
     pub s_start: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@sEnd"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@sEnd")
+    )]
     pub s_end: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1563,19 +2180,41 @@ pub struct TJunctionRoadSection {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TJunctionVirtual {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<EJunctionType>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@mainRoad"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@mainRoad")
+    )]
     pub main_road: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@sStart"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@sStart")
+    )]
     pub s_start: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@sEnd"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@sEnd")
+    )]
     pub s_end: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@orientation"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@orientation"
+        )
+    )]
     pub orientation: ::core::option::Option<EOrientation>,
     #[cfg_attr(feature = "serde", serde(default, rename = "connection"))]
     pub connection: ::std::vec::Vec<TJunctionConnection>,
@@ -1585,13 +2224,29 @@ pub struct TJunctionVirtual {
     pub priority: ::std::vec::Vec<TJunctionPriority>,
     #[cfg_attr(feature = "serde", serde(default, rename = "controller"))]
     pub controller: ::std::vec::Vec<TJunctionController>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "surface"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "surface")
+    )]
     pub surface: ::core::option::Option<TRoadSurface>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "planView"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "planView")
+    )]
     pub plan_view: ::core::option::Option<TRoadPlanView>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "objects"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "objects")
+    )]
     pub objects: ::core::option::Option<TRoadObjects>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1601,15 +2256,34 @@ pub struct TJunctionVirtual {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TLicense {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@spdxid"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@spdxid")
+    )]
     pub spdxid: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@text"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@text")
+    )]
     pub text: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@resource"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@resource")
+    )]
     pub resource: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1632,7 +2306,10 @@ pub enum TMaxSpeed {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoad {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@length"))]
     pub length: ::core::primitive::f64,
@@ -1640,29 +2317,68 @@ pub struct TRoad {
     pub id: ::std::string::String,
     #[cfg_attr(feature = "serde", serde(rename = "@junction"))]
     pub junction: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@rule"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@rule")
+    )]
     pub rule: ::core::option::Option<ETrafficRule>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "link"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "link")
+    )]
     pub link: ::core::option::Option<TRoadLink>,
     #[cfg_attr(feature = "serde", serde(default, rename = "type"))]
     pub type_: ::std::vec::Vec<TRoadType>,
     #[cfg_attr(feature = "serde", serde(rename = "planView"))]
     pub plan_view: TRoadPlanView,
-    #[cfg_attr(feature = "serde", serde(default, rename = "elevationProfile"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "elevationProfile"
+        )
+    )]
     pub elevation_profile: ::core::option::Option<TRoadElevationProfile>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "lateralProfile"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "lateralProfile"
+        )
+    )]
     pub lateral_profile: ::core::option::Option<TRoadLateralProfile>,
     #[cfg_attr(feature = "serde", serde(default, rename = "lanes"))]
     pub lanes: ::std::vec::Vec<TRoadLanes>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "objects"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "objects")
+    )]
     pub objects: ::core::option::Option<TRoadObjects>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "signals"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "signals")
+    )]
     pub signals: ::core::option::Option<TRoadSignals>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "surface"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "surface")
+    )]
     pub surface: ::core::option::Option<TRoadSurface>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "railroad"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "railroad")
+    )]
     pub railroad: ::core::option::Option<TRoadRailroad>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1674,7 +2390,14 @@ pub struct TRoad {
 pub struct TRoadElevationProfile {
     #[cfg_attr(feature = "serde", serde(default, rename = "elevation"))]
     pub elevation: ::std::vec::Vec<TRoadElevationProfileElevation>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1694,7 +2417,14 @@ pub struct TRoadElevationProfileElevation {
     pub c: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@d"))]
     pub d: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1704,13 +2434,23 @@ pub struct TRoadElevationProfileElevation {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadLanes {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@layer"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@layer")
+    )]
     pub layer: ::core::option::Option<ELayerType>,
     #[cfg_attr(feature = "serde", serde(default, rename = "laneOffset"))]
     pub lane_offset: ::std::vec::Vec<TRoadLanesLaneOffset>,
     #[cfg_attr(feature = "serde", serde(default, rename = "laneSection"))]
     pub lane_section: ::std::vec::Vec<TRoadLanesLaneSection>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1730,7 +2470,14 @@ pub struct TRoadLanesLaneOffset {
     pub c: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@d"))]
     pub d: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1740,19 +2487,42 @@ pub struct TRoadLanesLaneOffset {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadLanesLaneSection {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@length"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@length")
+    )]
     pub length: ::core::option::Option<::core::primitive::f64>,
     #[cfg_attr(feature = "serde", serde(rename = "@s"))]
     pub s: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@singleSide"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@singleSide"
+        )
+    )]
     pub single_side: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "left"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "left")
+    )]
     pub left: ::core::option::Option<TRoadLanesLaneSectionLeft>,
     #[cfg_attr(feature = "serde", serde(rename = "center"))]
     pub center: TRoadLanesLaneSectionCenter,
-    #[cfg_attr(feature = "serde", serde(default, rename = "right"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "right")
+    )]
     pub right: ::core::option::Option<TRoadLanesLaneSectionRight>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1764,7 +2534,14 @@ pub struct TRoadLanesLaneSection {
 pub struct TRoadLanesLaneSectionCenter {
     #[cfg_attr(feature = "serde", serde(rename = "lane"))]
     pub lane: TRoadLanesLaneSectionCenterLane,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1776,11 +2553,20 @@ pub struct TRoadLanesLaneSectionCenter {
 pub struct TRoadLanesLaneSectionCenterLane {
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::core::primitive::i32,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<ELaneType>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@level"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@level")
+    )]
     pub level: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "link"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "link")
+    )]
     pub link: ::core::option::Option<TRoadLanesLaneSectionLcrLaneLink>,
     #[cfg_attr(feature = "serde", serde(default, rename = "roadMark"))]
     pub road_mark: ::std::vec::Vec<TRoadLanesLaneSectionLcrLaneRoadMark>,
@@ -1792,7 +2578,14 @@ pub struct TRoadLanesLaneSectionLcrLaneLink {
     pub predecessor: ::std::vec::Vec<TRoadLanesLaneSectionLcrLaneLinkPredecessorSuccessor>,
     #[cfg_attr(feature = "serde", serde(default, rename = "successor"))]
     pub successor: ::std::vec::Vec<TRoadLanesLaneSectionLcrLaneLinkPredecessorSuccessor>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1804,9 +2597,19 @@ pub struct TRoadLanesLaneSectionLcrLaneLink {
 pub struct TRoadLanesLaneSectionLcrLaneLinkPredecessorSuccessor {
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::core::primitive::i32,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@layer"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@layer")
+    )]
     pub layer: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1820,25 +2623,57 @@ pub struct TRoadLanesLaneSectionLcrLaneRoadMark {
     pub s_offset: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@type"))]
     pub type_: ERoadMarkType,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@weight"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@weight")
+    )]
     pub weight: ::core::option::Option<ERoadMarkWeight>,
     #[cfg_attr(feature = "serde", serde(rename = "@color"))]
     pub color: ERoadMarkColor,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@material"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@material")
+    )]
     pub material: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@width"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@width")
+    )]
     pub width: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@laneChange"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@laneChange"
+        )
+    )]
     pub lane_change: ::core::option::Option<ERoadLanesLaneSectionLcrLaneRoadMarkLaneChange>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@height"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@height")
+    )]
     pub height: ::core::option::Option<::core::primitive::f64>,
     #[cfg_attr(feature = "serde", serde(default, rename = "sway"))]
     pub sway: ::std::vec::Vec<TRoadLanesLaneSectionLcrLaneRoadMarkSway>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "type")
+    )]
     pub type_element: ::core::option::Option<TRoadLanesLaneSectionLcrLaneRoadMarkType>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "explicit"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "explicit")
+    )]
     pub explicit: ::core::option::Option<TRoadLanesLaneSectionLcrLaneRoadMarkExplicit>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1850,7 +2685,14 @@ pub struct TRoadLanesLaneSectionLcrLaneRoadMark {
 pub struct TRoadLanesLaneSectionLcrLaneRoadMarkExplicit {
     #[cfg_attr(feature = "serde", serde(default, rename = "line"))]
     pub line: ::std::vec::Vec<TRoadLanesLaneSectionLcrLaneRoadMarkExplicitLine>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1866,11 +2708,24 @@ pub struct TRoadLanesLaneSectionLcrLaneRoadMarkExplicitLine {
     pub t_offset: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@sOffset"))]
     pub s_offset: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@rule"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@rule")
+    )]
     pub rule: ::core::option::Option<ERoadMarkRule>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@width"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@width")
+    )]
     pub width: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1890,7 +2745,14 @@ pub struct TRoadLanesLaneSectionLcrLaneRoadMarkSway {
     pub c: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@d"))]
     pub d: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1906,7 +2768,14 @@ pub struct TRoadLanesLaneSectionLcrLaneRoadMarkType {
     pub width: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(default, rename = "line"))]
     pub line: ::std::vec::Vec<TRoadLanesLaneSectionLcrLaneRoadMarkTypeLine>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1924,13 +2793,29 @@ pub struct TRoadLanesLaneSectionLcrLaneRoadMarkTypeLine {
     pub t_offset: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@sOffset"))]
     pub s_offset: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@rule"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@rule")
+    )]
     pub rule: ::core::option::Option<ERoadMarkRule>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@width"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@width")
+    )]
     pub width: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@color"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@color")
+    )]
     pub color: ::core::option::Option<ERoadMarkColor>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1942,7 +2827,14 @@ pub struct TRoadLanesLaneSectionLcrLaneRoadMarkTypeLine {
 pub struct TRoadLanesLaneSectionLeft {
     #[cfg_attr(feature = "serde", serde(default, rename = "lane"))]
     pub lane: ::std::vec::Vec<TRoadLanesLaneSectionLeftLane>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -1954,17 +2846,51 @@ pub struct TRoadLanesLaneSectionLeft {
 pub struct TRoadLanesLaneSectionLeftLane {
     #[cfg_attr(feature = "serde", serde(rename = "@type"))]
     pub type_: ELaneType,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@advisory"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@advisory")
+    )]
     pub advisory: ::core::option::Option<ELaneAdvisory>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@direction"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@direction"
+        )
+    )]
     pub direction: ::core::option::Option<ELaneDirection>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@dynamicLaneType"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@dynamicLaneType"
+        )
+    )]
     pub dynamic_lane_type: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@dynamicLaneDirection"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@dynamicLaneDirection"
+        )
+    )]
     pub dynamic_lane_direction: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@level"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@level")
+    )]
     pub level: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roadWorks"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@roadWorks"
+        )
+    )]
     pub road_works: ::core::option::Option<TBool>,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::core::num::NonZeroUsize,
@@ -2004,17 +2930,51 @@ pub enum TRoadLanesLaneSectionLeftLaneContent {
 pub struct TRoadLanesLaneSectionLrLane {
     #[cfg_attr(feature = "serde", serde(rename = "@type"))]
     pub type_: ELaneType,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@advisory"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@advisory")
+    )]
     pub advisory: ::core::option::Option<ELaneAdvisory>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@direction"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@direction"
+        )
+    )]
     pub direction: ::core::option::Option<ELaneDirection>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@dynamicLaneType"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@dynamicLaneType"
+        )
+    )]
     pub dynamic_lane_type: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@dynamicLaneDirection"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@dynamicLaneDirection"
+        )
+    )]
     pub dynamic_lane_direction: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@level"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@level")
+    )]
     pub level: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roadWorks"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@roadWorks"
+        )
+    )]
     pub road_works: ::core::option::Option<TBool>,
     #[cfg_attr(feature = "serde", serde(default, rename = "$value"))]
     pub content: ::std::vec::Vec<TRoadLanesLaneSectionLrLaneContent>,
@@ -2052,13 +3012,30 @@ pub enum TRoadLanesLaneSectionLrLaneContent {
 pub struct TRoadLanesLaneSectionLrLaneAccess {
     #[cfg_attr(feature = "serde", serde(rename = "@sOffset"))]
     pub s_offset: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@rule"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@rule")
+    )]
     pub rule: ::core::option::Option<ERoadLanesLaneSectionLrLaneAccessRule>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@restriction"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@restriction"
+        )
+    )]
     pub restriction: ::core::option::Option<EAccessRestrictionType>,
     #[cfg_attr(feature = "serde", serde(default, rename = "restriction"))]
     pub restriction_element: ::std::vec::Vec<TRoadLanesLaneSectionLrLaneAccessRestriction>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2068,9 +3045,19 @@ pub struct TRoadLanesLaneSectionLrLaneAccess {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadLanesLaneSectionLrLaneAccessRestriction {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<EAccessRestrictionType>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2090,7 +3077,14 @@ pub struct TRoadLanesLaneSectionLrLaneBorder {
     pub c: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@d"))]
     pub d: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2106,7 +3100,14 @@ pub struct TRoadLanesLaneSectionLrLaneHeight {
     pub inner: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@outer"))]
     pub outer: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2118,13 +3119,30 @@ pub struct TRoadLanesLaneSectionLrLaneHeight {
 pub struct TRoadLanesLaneSectionLrLaneMaterial {
     #[cfg_attr(feature = "serde", serde(rename = "@sOffset"))]
     pub s_offset: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@surface"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@surface")
+    )]
     pub surface: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@friction"))]
     pub friction: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roughness"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@roughness"
+        )
+    )]
     pub roughness: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2138,7 +3156,14 @@ pub struct TRoadLanesLaneSectionLrLaneRule {
     pub s_offset: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@value"))]
     pub value: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2152,9 +3177,19 @@ pub struct TRoadLanesLaneSectionLrLaneSpeed {
     pub s_offset: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@max"))]
     pub max: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@unit"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@unit")
+    )]
     pub unit: ::core::option::Option<EUnitSpeed>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2174,7 +3209,14 @@ pub struct TRoadLanesLaneSectionLrLaneWidth {
     pub c: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@d"))]
     pub d: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2186,7 +3228,14 @@ pub struct TRoadLanesLaneSectionLrLaneWidth {
 pub struct TRoadLanesLaneSectionRight {
     #[cfg_attr(feature = "serde", serde(default, rename = "lane"))]
     pub lane: ::std::vec::Vec<TRoadLanesLaneSectionRightLane>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2198,17 +3247,51 @@ pub struct TRoadLanesLaneSectionRight {
 pub struct TRoadLanesLaneSectionRightLane {
     #[cfg_attr(feature = "serde", serde(rename = "@type"))]
     pub type_: ELaneType,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@advisory"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@advisory")
+    )]
     pub advisory: ::core::option::Option<ELaneAdvisory>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@direction"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@direction"
+        )
+    )]
     pub direction: ::core::option::Option<ELaneDirection>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@dynamicLaneType"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@dynamicLaneType"
+        )
+    )]
     pub dynamic_lane_type: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@dynamicLaneDirection"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@dynamicLaneDirection"
+        )
+    )]
     pub dynamic_lane_direction: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@level"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@level")
+    )]
     pub level: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roadWorks"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@roadWorks"
+        )
+    )]
     pub road_works: ::core::option::Option<TBool>,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::core::num::NonZeroIsize,
@@ -2250,9 +3333,23 @@ pub struct TRoadLateralProfile {
     pub superelevation: ::std::vec::Vec<TRoadLateralProfileSuperelevation>,
     #[cfg_attr(feature = "serde", serde(default, rename = "shape"))]
     pub shape: ::std::vec::Vec<TRoadLateralProfileShape>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "crossSectionSurface"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "crossSectionSurface"
+        )
+    )]
     pub cross_section_surface: ::core::option::Option<TRoadLateralProfileCrossSectionSurface>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2262,11 +3359,21 @@ pub struct TRoadLateralProfile {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadLateralProfileCrossSectionSurface {
-    #[cfg_attr(feature = "serde", serde(default, rename = "tOffset"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "tOffset")
+    )]
     pub t_offset: ::core::option::Option<TRoadLateralProfileCrossSectionSurfaceTOffset>,
     #[cfg_attr(feature = "serde", serde(rename = "surfaceStrips"))]
     pub surface_strips: TRoadLateralProfileCrossSectionSurfaceSurfaceStrip,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2276,17 +3383,39 @@ pub struct TRoadLateralProfileCrossSectionSurface {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadLateralProfileCrossSectionSurfaceCoefficients {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@a"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@a")
+    )]
     pub a: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@b"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@b")
+    )]
     pub b: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@c"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@c")
+    )]
     pub c: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@d"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@d")
+    )]
     pub d: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@s"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@s")
+    )]
     pub s: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2296,21 +3425,49 @@ pub struct TRoadLateralProfileCrossSectionSurfaceCoefficients {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadLateralProfileCrossSectionSurfaceStrip {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@id"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@id")
+    )]
     pub id: ::core::option::Option<::core::primitive::i32>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@mode"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@mode")
+    )]
     pub mode: ::core::option::Option<EStripMode>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "width"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "width")
+    )]
     pub width: ::core::option::Option<TRoadLateralProfileCrossSectionSurfaceStripWidth>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "constant"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "constant")
+    )]
     pub constant: ::core::option::Option<TRoadLateralProfileCrossSectionSurfaceStripConstant>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "linear"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "linear")
+    )]
     pub linear: ::core::option::Option<TRoadLateralProfileCrossSectionSurfaceStripLinear>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "quadratic"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "quadratic")
+    )]
     pub quadratic: ::core::option::Option<TRoadLateralProfileCrossSectionSurfaceStripQuadratic>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "cubic"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "cubic")
+    )]
     pub cubic: ::core::option::Option<TRoadLateralProfileCrossSectionSurfaceStripCubic>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2322,7 +3479,14 @@ pub struct TRoadLateralProfileCrossSectionSurfaceStrip {
 pub struct TRoadLateralProfileCrossSectionSurfaceStripConstant {
     #[cfg_attr(feature = "serde", serde(default, rename = "coefficients"))]
     pub coefficients: ::std::vec::Vec<TRoadLateralProfileCrossSectionSurfaceCoefficients>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2334,7 +3498,14 @@ pub struct TRoadLateralProfileCrossSectionSurfaceStripConstant {
 pub struct TRoadLateralProfileCrossSectionSurfaceStripCubic {
     #[cfg_attr(feature = "serde", serde(default, rename = "coefficients"))]
     pub coefficients: ::std::vec::Vec<TRoadLateralProfileCrossSectionSurfaceCoefficients>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2344,7 +3515,14 @@ pub struct TRoadLateralProfileCrossSectionSurfaceStripCubic {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadLateralProfileCrossSectionSurfaceStripLinear {
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2358,7 +3536,14 @@ pub struct TRoadLateralProfileCrossSectionSurfaceStripLinear {
 pub struct TRoadLateralProfileCrossSectionSurfaceStripQuadratic {
     #[cfg_attr(feature = "serde", serde(default, rename = "coefficients"))]
     pub coefficients: ::std::vec::Vec<TRoadLateralProfileCrossSectionSurfaceCoefficients>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2370,7 +3555,14 @@ pub struct TRoadLateralProfileCrossSectionSurfaceStripQuadratic {
 pub struct TRoadLateralProfileCrossSectionSurfaceStripWidth {
     #[cfg_attr(feature = "serde", serde(default, rename = "coefficients"))]
     pub coefficients: ::std::vec::Vec<TRoadLateralProfileCrossSectionSurfaceCoefficients>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2382,7 +3574,14 @@ pub struct TRoadLateralProfileCrossSectionSurfaceStripWidth {
 pub struct TRoadLateralProfileCrossSectionSurfaceSurfaceStrip {
     #[cfg_attr(feature = "serde", serde(default, rename = "strip"))]
     pub strip: ::std::vec::Vec<TRoadLateralProfileCrossSectionSurfaceStrip>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2394,7 +3593,14 @@ pub struct TRoadLateralProfileCrossSectionSurfaceSurfaceStrip {
 pub struct TRoadLateralProfileCrossSectionSurfaceTOffset {
     #[cfg_attr(feature = "serde", serde(default, rename = "coefficients"))]
     pub coefficients: ::std::vec::Vec<TRoadLateralProfileCrossSectionSurfaceCoefficients>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2416,7 +3622,14 @@ pub struct TRoadLateralProfileShape {
     pub c: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@d"))]
     pub d: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2436,7 +3649,14 @@ pub struct TRoadLateralProfileSuperelevation {
     pub c: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@d"))]
     pub d: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2446,11 +3666,28 @@ pub struct TRoadLateralProfileSuperelevation {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadLink {
-    #[cfg_attr(feature = "serde", serde(default, rename = "predecessor"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "predecessor"
+        )
+    )]
     pub predecessor: ::core::option::Option<TRoadLinkPredecessorSuccessor>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "successor"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "successor")
+    )]
     pub successor: ::core::option::Option<TRoadLinkPredecessorSuccessor>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2462,15 +3699,46 @@ pub struct TRoadLink {
 pub struct TRoadLinkPredecessorSuccessor {
     #[cfg_attr(feature = "serde", serde(rename = "@elementId"))]
     pub element_id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@elementType"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@elementType"
+        )
+    )]
     pub element_type: ::core::option::Option<ERoadLinkElementType>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@contactPoint"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@contactPoint"
+        )
+    )]
     pub contact_point: ::core::option::Option<EContactPoint>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@elementS"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@elementS")
+    )]
     pub element_s: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@elementDir"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@elementDir"
+        )
+    )]
     pub element_dir: ::core::option::Option<EElementDir>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2488,7 +3756,14 @@ pub struct TRoadObjects {
     pub tunnel: ::std::vec::Vec<TRoadObjectsTunnel>,
     #[cfg_attr(feature = "serde", serde(default, rename = "bridge"))]
     pub bridge: ::std::vec::Vec<TRoadObjectsBridge>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2502,7 +3777,10 @@ pub struct TRoadObjectsBridge {
     pub s: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@length"))]
     pub length: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
@@ -2510,7 +3788,14 @@ pub struct TRoadObjectsBridge {
     pub type_: EBridgeType,
     #[cfg_attr(feature = "serde", serde(default, rename = "validity"))]
     pub validity: ::std::vec::Vec<TRoadObjectsObjectLaneValidity>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2524,67 +3809,167 @@ pub struct TRoadObjectsObject {
     pub t: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@zOffset"))]
     pub z_offset: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<EObjectType>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@validLength"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@validLength"
+        )
+    )]
     pub valid_length: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@orientation"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@orientation"
+        )
+    )]
     pub orientation: ::core::option::Option<EOrientation>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@subtype"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@subtype")
+    )]
     pub subtype: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@dynamic"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@dynamic")
+    )]
     pub dynamic: ::core::option::Option<TYesNo>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@hdg"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@hdg")
+    )]
     pub hdg: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@pitch"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@pitch")
+    )]
     pub pitch: ::core::option::Option<::core::primitive::f64>,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roll"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@roll")
+    )]
     pub roll: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@height"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@height")
+    )]
     pub height: ::core::option::Option<::core::primitive::f64>,
     #[cfg_attr(feature = "serde", serde(rename = "@s"))]
     pub s: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@length"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@length")
+    )]
     pub length: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@width"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@width")
+    )]
     pub width: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@radius"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@radius")
+    )]
     pub radius: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@perpToRoad"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@perpToRoad"
+        )
+    )]
     pub perp_to_road: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@invalidated"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@invalidated"
+        )
+    )]
     pub invalidated: ::core::option::Option<::core::primitive::bool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@temporary"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@temporary"
+        )
+    )]
     pub temporary: ::core::option::Option<::core::primitive::bool>,
     #[cfg_attr(feature = "serde", serde(default, rename = "repeat"))]
     pub repeat: ::std::vec::Vec<TRoadObjectsObjectRepeat>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "outline"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "outline")
+    )]
     pub outline: ::core::option::Option<TRoadObjectsObjectOutlinesOutline>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "outlines"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "outlines")
+    )]
     pub outlines: ::core::option::Option<TRoadObjectsObjectOutlines>,
     #[cfg_attr(feature = "serde", serde(default, rename = "material"))]
     pub material: ::std::vec::Vec<TRoadObjectsObjectMaterial>,
     #[cfg_attr(feature = "serde", serde(default, rename = "validity"))]
     pub validity: ::std::vec::Vec<TRoadObjectsObjectLaneValidity>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "parkingSpace"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "parkingSpace"
+        )
+    )]
     pub parking_space: ::core::option::Option<TRoadObjectsObjectParkingSpace>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "markings"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "markings")
+    )]
     pub markings: ::core::option::Option<TRoadObjectsObjectMarkings>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "borders"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "borders")
+    )]
     pub borders: ::core::option::Option<TRoadObjectsObjectBorders>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
     #[cfg_attr(feature = "serde", serde(default, rename = "userData"))]
     pub user_data: ::std::vec::Vec<TUserData>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "surface"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "surface")
+    )]
     pub surface: ::core::option::Option<TRoadObjectsObjectSurface>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "skeleton"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "skeleton")
+    )]
     pub skeleton: ::core::option::Option<TRoadObjectsObjectSkeleton>,
 }
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
@@ -2596,15 +3981,32 @@ pub struct TRoadObjectsObjectReference {
     pub t: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@zOffset"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@zOffset")
+    )]
     pub z_offset: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@validLength"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@validLength"
+        )
+    )]
     pub valid_length: ::core::option::Option<::core::primitive::f64>,
     #[cfg_attr(feature = "serde", serde(rename = "@orientation"))]
     pub orientation: EOrientation,
     #[cfg_attr(feature = "serde", serde(default, rename = "validity"))]
     pub validity: ::std::vec::Vec<TRoadObjectsObjectLaneValidity>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2616,7 +4018,14 @@ pub struct TRoadObjectsObjectReference {
 pub struct TRoadObjectsObjectBorders {
     #[cfg_attr(feature = "serde", serde(default, rename = "border"))]
     pub border: ::std::vec::Vec<TRoadObjectsObjectBordersBorder>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2632,11 +4041,25 @@ pub struct TRoadObjectsObjectBordersBorder {
     pub type_: EBorderType,
     #[cfg_attr(feature = "serde", serde(rename = "@outlineId"))]
     pub outline_id: ::core::primitive::usize,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@useCompleteOutline"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@useCompleteOutline"
+        )
+    )]
     pub use_complete_outline: ::core::option::Option<TBool>,
     #[cfg_attr(feature = "serde", serde(default, rename = "cornerReference"))]
     pub corner_reference: ::std::vec::Vec<TRoadObjectsObjectMarkingsMarkingCornerReference>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2650,9 +4073,19 @@ pub struct TRoadObjectsObjectLaneValidity {
     pub from_lane: ::core::primitive::i32,
     #[cfg_attr(feature = "serde", serde(rename = "@toLane"))]
     pub to_lane: ::core::primitive::i32,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@layer"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@layer")
+    )]
     pub layer: ::core::option::Option<ELayerType>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2664,7 +4097,14 @@ pub struct TRoadObjectsObjectLaneValidity {
 pub struct TRoadObjectsObjectMarkings {
     #[cfg_attr(feature = "serde", serde(default, rename = "marking"))]
     pub marking: ::std::vec::Vec<TRoadObjectsObjectMarkingsMarking>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2674,15 +4114,27 @@ pub struct TRoadObjectsObjectMarkings {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadObjectsObjectMarkingsMarking {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@side"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@side")
+    )]
     pub side: ::core::option::Option<ESideType>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@weight"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@weight")
+    )]
     pub weight: ::core::option::Option<ERoadMarkWeight>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@width"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@width")
+    )]
     pub width: ::core::option::Option<::core::primitive::f64>,
     #[cfg_attr(feature = "serde", serde(rename = "@color"))]
     pub color: ERoadMarkColor,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@zOffset"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@zOffset")
+    )]
     pub z_offset: ::core::option::Option<::core::primitive::f64>,
     #[cfg_attr(feature = "serde", serde(rename = "@spaceLength"))]
     pub space_length: ::core::primitive::f64,
@@ -2694,7 +4146,14 @@ pub struct TRoadObjectsObjectMarkingsMarking {
     pub stop_offset: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(default, rename = "cornerReference"))]
     pub corner_reference: ::std::vec::Vec<TRoadObjectsObjectMarkingsMarkingCornerReference>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2706,7 +4165,14 @@ pub struct TRoadObjectsObjectMarkingsMarking {
 pub struct TRoadObjectsObjectMarkingsMarkingCornerReference {
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::core::primitive::usize,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2716,15 +4182,42 @@ pub struct TRoadObjectsObjectMarkingsMarkingCornerReference {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadObjectsObjectMaterial {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@surface"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@surface")
+    )]
     pub surface: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@friction"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@friction")
+    )]
     pub friction: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roughness"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@roughness"
+        )
+    )]
     pub roughness: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roadMarkColor"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@roadMarkColor"
+        )
+    )]
     pub road_mark_color: ::core::option::Option<ERoadMarkColor>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2736,7 +4229,14 @@ pub struct TRoadObjectsObjectMaterial {
 pub struct TRoadObjectsObjectOutlines {
     #[cfg_attr(feature = "serde", serde(default, rename = "outline"))]
     pub outline: ::std::vec::Vec<TRoadObjectsObjectOutlinesOutline>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2746,9 +4246,15 @@ pub struct TRoadObjectsObjectOutlines {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadObjectsObjectOutlinesOutline {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@id"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@id")
+    )]
     pub id: ::core::option::Option<::core::primitive::usize>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@fillType"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@fillType")
+    )]
     pub fill_type: ::core::option::Option<EOutlineFillType>,
     #[cfg_attr(
         feature = "serde",
@@ -2758,9 +4264,15 @@ pub struct TRoadObjectsObjectOutlinesOutline {
         )
     )]
     pub outer: TBool,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@closed"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@closed")
+    )]
     pub closed: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@laneType"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@laneType")
+    )]
     pub lane_type: ::core::option::Option<ELaneType>,
     #[cfg_attr(feature = "serde", serde(rename = "$value"))]
     pub content: ::std::vec::Vec<TRoadObjectsObjectOutlinesOutlineContent>,
@@ -2792,7 +4304,10 @@ impl TRoadObjectsObjectOutlinesOutline {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadObjectsObjectOutlinesOutlineCornerLocal {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@id"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@id")
+    )]
     pub id: ::core::option::Option<::core::primitive::usize>,
     #[cfg_attr(feature = "serde", serde(rename = "@u"))]
     pub u: ::core::primitive::f64,
@@ -2802,7 +4317,14 @@ pub struct TRoadObjectsObjectOutlinesOutlineCornerLocal {
     pub z: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@height"))]
     pub height: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2812,7 +4334,10 @@ pub struct TRoadObjectsObjectOutlinesOutlineCornerLocal {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadObjectsObjectOutlinesOutlineCornerRoad {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@id"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@id")
+    )]
     pub id: ::core::option::Option<::core::primitive::usize>,
     #[cfg_attr(feature = "serde", serde(rename = "@s"))]
     pub s: ::core::primitive::f64,
@@ -2822,7 +4347,14 @@ pub struct TRoadObjectsObjectOutlinesOutlineCornerRoad {
     pub dz: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@height"))]
     pub height: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2832,7 +4364,10 @@ pub struct TRoadObjectsObjectOutlinesOutlineCornerRoad {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadObjectsObjectOutlinesOutlineCurveLocal {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@id"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@id")
+    )]
     pub id: ::core::option::Option<::core::primitive::usize>,
     #[cfg_attr(feature = "serde", serde(rename = "@u"))]
     pub u: ::core::primitive::f64,
@@ -2895,9 +4430,23 @@ pub struct TRoadObjectsObjectOutlinesOutlineCurveLocalParamPoly3 {
 pub struct TRoadObjectsObjectParkingSpace {
     #[cfg_attr(feature = "serde", serde(rename = "@access"))]
     pub access: ERoadObjectsObjectParkingSpaceAccess,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@restrictions"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@restrictions"
+        )
+    )]
     pub restrictions: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2925,27 +4474,88 @@ pub struct TRoadObjectsObjectRepeat {
     pub z_offset_start: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@zOffsetEnd"))]
     pub z_offset_end: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@widthStart"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@widthStart"
+        )
+    )]
     pub width_start: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@widthEnd"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@widthEnd")
+    )]
     pub width_end: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@lengthStart"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@lengthStart"
+        )
+    )]
     pub length_start: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@lengthEnd"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@lengthEnd"
+        )
+    )]
     pub length_end: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@radiusStart"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@radiusStart"
+        )
+    )]
     pub radius_start: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@radiusEnd"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@radiusEnd"
+        )
+    )]
     pub radius_end: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@detachFromReferenceLine"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@detachFromReferenceLine"
+        )
+    )]
     pub detach_from_reference_line: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@bT"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@bT")
+    )]
     pub bt: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@cT"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@cT")
+    )]
     pub ct: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@dT"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@dT")
+    )]
     pub dt: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2957,7 +4567,14 @@ pub struct TRoadObjectsObjectRepeat {
 pub struct TRoadObjectsObjectSkeleton {
     #[cfg_attr(feature = "serde", serde(default, rename = "polyline"))]
     pub polyline: ::std::vec::Vec<TRoadObjectsObjectSkeletonPolyline>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -2967,7 +4584,10 @@ pub struct TRoadObjectsObjectSkeleton {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadObjectsObjectSkeletonPolyline {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@id"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@id")
+    )]
     pub id: ::core::option::Option<::core::num::NonZeroUsize>,
     #[cfg_attr(feature = "serde", serde(rename = "$value"))]
     pub content: ::std::vec::Vec<TRoadObjectsObjectSkeletonPolylineContent>,
@@ -2989,19 +4609,48 @@ pub enum TRoadObjectsObjectSkeletonPolylineContent {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadObjectsObjectSkeletonPolylineVertexLocal {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@radius"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@radius")
+    )]
     pub radius: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@intersectionPoint"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@intersectionPoint"
+        )
+    )]
     pub intersection_point: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@id"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@id")
+    )]
     pub id: ::core::option::Option<::core::num::NonZeroUsize>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@u"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@u")
+    )]
     pub u: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@v"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@v")
+    )]
     pub v: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@z"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@z")
+    )]
     pub z: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3011,19 +4660,48 @@ pub struct TRoadObjectsObjectSkeletonPolylineVertexLocal {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadObjectsObjectSkeletonPolylineVertexRoad {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@dz"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@dz")
+    )]
     pub dz: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@radius"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@radius")
+    )]
     pub radius: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@intersectionPoint"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@intersectionPoint"
+        )
+    )]
     pub intersection_point: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@id"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@id")
+    )]
     pub id: ::core::option::Option<::core::num::NonZeroUsize>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@s"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@s")
+    )]
     pub s: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@t"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@t")
+    )]
     pub t: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3033,25 +4711,55 @@ pub struct TRoadObjectsObjectSkeletonPolylineVertexRoad {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadObjectsObjectSurface {
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
     #[cfg_attr(feature = "serde", serde(default, rename = "userData"))]
     pub user_data: ::std::vec::Vec<TUserData>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "CRG"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "CRG")
+    )]
     pub crg: ::core::option::Option<TRoadObjectsObjectSurfaceCrg>,
 }
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadObjectsObjectSurfaceCrg {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@file"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@file")
+    )]
     pub file: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@hideRoadSurfaceCRG"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@hideRoadSurfaceCRG"
+        )
+    )]
     pub hide_road_surface_crg: ::core::option::Option<TBool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@zScale"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@zScale")
+    )]
     pub z_scale: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3065,19 +4773,35 @@ pub struct TRoadObjectsTunnel {
     pub s: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@length"))]
     pub length: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
     #[cfg_attr(feature = "serde", serde(rename = "@type"))]
     pub type_: ETunnelType,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@lighting"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@lighting")
+    )]
     pub lighting: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@daylight"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@daylight")
+    )]
     pub daylight: ::core::option::Option<::core::primitive::f64>,
     #[cfg_attr(feature = "serde", serde(default, rename = "validity"))]
     pub validity: ::std::vec::Vec<TRoadObjectsObjectLaneValidity>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3089,7 +4813,14 @@ pub struct TRoadObjectsTunnel {
 pub struct TRoadPlanView {
     #[cfg_attr(feature = "serde", serde(default, rename = "geometry"))]
     pub geometry: ::std::vec::Vec<TRoadPlanViewGeometry>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3137,7 +4868,14 @@ pub enum TRoadPlanViewGeometryContent {
 pub struct TRoadPlanViewGeometryArc {
     #[cfg_attr(feature = "serde", serde(rename = "@curvature"))]
     pub curvature: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3147,7 +4885,14 @@ pub struct TRoadPlanViewGeometryArc {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadPlanViewGeometryLine {
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3175,7 +4920,14 @@ pub struct TRoadPlanViewGeometryParamPoly3 {
     pub dv: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@pRange"))]
     pub p_range: EParamPoly3PRange,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3193,7 +4945,14 @@ pub struct TRoadPlanViewGeometryPoly3 {
     pub c: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@d"))]
     pub d: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3207,7 +4966,14 @@ pub struct TRoadPlanViewGeometrySpiral {
     pub curv_start: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@curvEnd"))]
     pub curv_end: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3219,7 +4985,14 @@ pub struct TRoadPlanViewGeometrySpiral {
 pub struct TRoadRailroad {
     #[cfg_attr(feature = "serde", serde(default, rename = "switch"))]
     pub switch: ::std::vec::Vec<TRoadRailroadSwitch>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3239,9 +5012,19 @@ pub struct TRoadRailroadSwitch {
     pub main_track: TRoadRailroadSwitchMainTrack,
     #[cfg_attr(feature = "serde", serde(rename = "sideTrack"))]
     pub side_track: TRoadRailroadSwitchSideTrack,
-    #[cfg_attr(feature = "serde", serde(default, rename = "partner"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "partner")
+    )]
     pub partner: ::core::option::Option<TRoadRailroadSwitchPartner>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3257,7 +5040,14 @@ pub struct TRoadRailroadSwitchMainTrack {
     pub s: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@dir"))]
     pub dir: EElementDir,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3267,11 +5057,21 @@ pub struct TRoadRailroadSwitchMainTrack {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadRailroadSwitchPartner {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3287,7 +5087,14 @@ pub struct TRoadRailroadSwitchSideTrack {
     pub s: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@dir"))]
     pub dir: EElementDir,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3301,7 +5108,14 @@ pub struct TRoadSignals {
     pub signal: ::std::vec::Vec<TRoadSignalsSignalRoad>,
     #[cfg_attr(feature = "serde", serde(default, rename = "signalReference"))]
     pub signal_reference: ::std::vec::Vec<TRoadSignalsSignalReference>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3323,45 +5137,105 @@ pub struct TRoadSignalsBoard {
 pub struct TRoadSignalsBoardSign {
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@dynamic"))]
     pub dynamic: TYesNo,
     #[cfg_attr(feature = "serde", serde(rename = "@orientation"))]
     pub orientation: EOrientation,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@country"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@country")
+    )]
     pub country: ::core::option::Option<ECountryCode>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@countryRevision"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@countryRevision"
+        )
+    )]
     pub country_revision: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@type"))]
     pub type_: ::std::string::String,
     #[cfg_attr(feature = "serde", serde(rename = "@subtype"))]
     pub subtype: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@value"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@value")
+    )]
     pub value: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@text"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@text")
+    )]
     pub text: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@unit"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@unit")
+    )]
     pub unit: ::core::option::Option<EUnit>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@height"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@height")
+    )]
     pub height: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@length"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@length")
+    )]
     pub length: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@hOffset"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@hOffset")
+    )]
     pub h_offset: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@width"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@width")
+    )]
     pub width: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roll"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@roll")
+    )]
     pub roll: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@pitch"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@pitch")
+    )]
     pub pitch: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@invalidated"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@invalidated"
+        )
+    )]
     pub invalidated: ::core::option::Option<::core::primitive::bool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@temporary"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@temporary"
+        )
+    )]
     pub temporary: ::core::option::Option<::core::primitive::bool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@v"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@v")
+    )]
     pub v: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@z"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@z")
+    )]
     pub z: ::core::option::Option<::core::primitive::f64>,
     #[cfg_attr(feature = "serde", serde(default, rename = "$value"))]
     pub content: ::std::vec::Vec<TRoadSignalsBoardSignContent>,
@@ -3391,17 +5265,39 @@ pub enum TRoadSignalsBoardSignContent {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadSignalsDisplayArea {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@index"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@index")
+    )]
     pub index: ::core::option::Option<::core::primitive::i32>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@width"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@width")
+    )]
     pub width: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@height"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@height")
+    )]
     pub height: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@v"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@v")
+    )]
     pub v: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@z"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@z")
+    )]
     pub z: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3413,41 +5309,95 @@ pub struct TRoadSignalsDisplayArea {
 pub struct TRoadSignalsSignal {
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@dynamic"))]
     pub dynamic: TYesNo,
     #[cfg_attr(feature = "serde", serde(rename = "@orientation"))]
     pub orientation: EOrientation,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@country"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@country")
+    )]
     pub country: ::core::option::Option<ECountryCode>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@countryRevision"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@countryRevision"
+        )
+    )]
     pub country_revision: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@type"))]
     pub type_: ::std::string::String,
     #[cfg_attr(feature = "serde", serde(rename = "@subtype"))]
     pub subtype: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@value"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@value")
+    )]
     pub value: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@text"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@text")
+    )]
     pub text: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@unit"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@unit")
+    )]
     pub unit: ::core::option::Option<EUnit>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@height"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@height")
+    )]
     pub height: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@length"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@length")
+    )]
     pub length: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@hOffset"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@hOffset")
+    )]
     pub h_offset: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@width"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@width")
+    )]
     pub width: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roll"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@roll")
+    )]
     pub roll: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@pitch"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@pitch")
+    )]
     pub pitch: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@invalidated"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@invalidated"
+        )
+    )]
     pub invalidated: ::core::option::Option<::core::primitive::bool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@temporary"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@temporary"
+        )
+    )]
     pub temporary: ::core::option::Option<::core::primitive::bool>,
     #[cfg_attr(feature = "serde", serde(default, rename = "$value"))]
     pub content: ::std::vec::Vec<TRoadSignalsSignalContent>,
@@ -3487,7 +5437,14 @@ pub struct TRoadSignalsSignalReference {
     pub orientation: EOrientation,
     #[cfg_attr(feature = "serde", serde(default, rename = "validity"))]
     pub validity: ::std::vec::Vec<TRoadObjectsObjectLaneValidity>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3499,9 +5456,19 @@ pub struct TRoadSignalsSignalReference {
 pub struct TRoadSignalsSignalDependency {
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3519,11 +5486,24 @@ pub struct TRoadSignalsSignalPositionInertial {
     pub z: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@hdg"))]
     pub hdg: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@pitch"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@pitch")
+    )]
     pub pitch: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roll"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@roll")
+    )]
     pub roll: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3543,11 +5523,24 @@ pub struct TRoadSignalsSignalPositionRoad {
     pub z_offset: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@hOffset"))]
     pub h_offset: ::core::primitive::f64,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@pitch"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@pitch")
+    )]
     pub pitch: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roll"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@roll")
+    )]
     pub roll: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3561,9 +5554,19 @@ pub struct TRoadSignalsSignalReferenceLink {
     pub element_type: ERoadSignalsSignalReferenceElementType,
     #[cfg_attr(feature = "serde", serde(rename = "@elementId"))]
     pub element_id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3575,47 +5578,110 @@ pub struct TRoadSignalsSignalReferenceLink {
 pub struct TRoadSignalsSignalRoad {
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@dynamic"))]
     pub dynamic: TYesNo,
     #[cfg_attr(feature = "serde", serde(rename = "@orientation"))]
     pub orientation: EOrientation,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@country"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@country")
+    )]
     pub country: ::core::option::Option<ECountryCode>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@countryRevision"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@countryRevision"
+        )
+    )]
     pub country_revision: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@type"))]
     pub type_: ::std::string::String,
     #[cfg_attr(feature = "serde", serde(rename = "@subtype"))]
     pub subtype: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@value"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@value")
+    )]
     pub value: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@text"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@text")
+    )]
     pub text: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@unit"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@unit")
+    )]
     pub unit: ::core::option::Option<EUnit>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@height"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@height")
+    )]
     pub height: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@length"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@length")
+    )]
     pub length: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@hOffset"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@hOffset")
+    )]
     pub h_offset: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@width"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@width")
+    )]
     pub width: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@roll"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@roll")
+    )]
     pub roll: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@pitch"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@pitch")
+    )]
     pub pitch: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@invalidated"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@invalidated"
+        )
+    )]
     pub invalidated: ::core::option::Option<::core::primitive::bool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@temporary"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@temporary"
+        )
+    )]
     pub temporary: ::core::option::Option<::core::primitive::bool>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@s"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@s")
+    )]
     pub s: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@t"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@t")
+    )]
     pub t: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@zOffset"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@zOffset")
+    )]
     pub z_offset: ::core::option::Option<::core::primitive::f64>,
     #[cfg_attr(feature = "serde", serde(default, rename = "$value"))]
     pub content: ::std::vec::Vec<TRoadSignalsSignalRoadContent>,
@@ -3655,7 +5721,14 @@ pub struct TRoadSignalsStaticBoard {
     pub dependency: ::std::vec::Vec<TRoadSignalsSignalDependency>,
     #[cfg_attr(feature = "serde", serde(default, rename = "reference"))]
     pub reference: ::std::vec::Vec<TRoadSignalsSignalReferenceLink>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3667,15 +5740,42 @@ pub struct TRoadSignalsStaticBoard {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TRoadSignalsVmsBoard {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@displayType"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@displayType"
+        )
+    )]
     pub display_type: ::core::option::Option<ERoadSignalsDisplayType>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@displayHeight"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@displayHeight"
+        )
+    )]
     pub display_height: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@displayWidth"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@displayWidth"
+        )
+    )]
     pub display_width: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@v"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@v")
+    )]
     pub v: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@z"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@z")
+    )]
     pub z: ::core::option::Option<::core::primitive::f64>,
     #[cfg_attr(feature = "serde", serde(default, rename = "validity"))]
     pub validity: ::std::vec::Vec<TRoadObjectsObjectLaneValidity>,
@@ -3683,7 +5783,14 @@ pub struct TRoadSignalsVmsBoard {
     pub dependency: ::std::vec::Vec<TRoadSignalsSignalDependency>,
     #[cfg_attr(feature = "serde", serde(default, rename = "reference"))]
     pub reference: ::std::vec::Vec<TRoadSignalsSignalReferenceLink>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3697,7 +5804,14 @@ pub struct TRoadSignalsVmsBoard {
 pub struct TRoadSurface {
     #[cfg_attr(feature = "serde", serde(default, rename = "CRG"))]
     pub crg: ::std::vec::Vec<TRoadSurfaceCrg>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3717,23 +5831,54 @@ pub struct TRoadSurfaceCrg {
     pub orientation: EDirection,
     #[cfg_attr(feature = "serde", serde(rename = "@mode"))]
     pub mode: ERoadSurfaceCrgMode,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@purpose"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@purpose")
+    )]
     pub purpose: ::core::option::Option<ERoadSurfaceCrgPurpose>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@sOffset"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@sOffset")
+    )]
     pub s_offset: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@tOffset"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@tOffset")
+    )]
     pub t_offset: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@xOffset"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@xOffset")
+    )]
     pub x_offset: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@yOffset"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@yOffset")
+    )]
     pub y_offset: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@zOffset"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@zOffset")
+    )]
     pub z_offset: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@zScale"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@zScale")
+    )]
     pub z_scale: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@hOffset"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@hOffset")
+    )]
     pub h_offset: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3747,11 +5892,24 @@ pub struct TRoadType {
     pub s: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@type"))]
     pub type_: ERoadType,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@country"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@country")
+    )]
     pub country: ::core::option::Option<ECountryCode>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "speed"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "speed")
+    )]
     pub speed: ::core::option::Option<TRoadTypeSpeed>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3763,9 +5921,19 @@ pub struct TRoadType {
 pub struct TRoadTypeSpeed {
     #[cfg_attr(feature = "serde", serde(rename = "@max"))]
     pub max: TMaxSpeed,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@unit"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@unit")
+    )]
     pub unit: ::core::option::Option<EUnitSpeed>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3775,13 +5943,33 @@ pub struct TRoadTypeSpeed {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalGroupVmsBoardReference {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@signalId"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@signalId")
+    )]
     pub signal_id: ::core::option::Option<::std::string::String>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@vmsIndex"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@vmsIndex")
+    )]
     pub vms_index: ::core::option::Option<::core::primitive::i32>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@groupIndex"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "@groupIndex"
+        )
+    )]
     pub group_index: ::core::option::Option<::core::primitive::i32>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3791,13 +5979,23 @@ pub struct TSignalGroupVmsBoardReference {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalGroupVmsGroup {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@id"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@id")
+    )]
     pub id: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(default, rename = "vmsBoardReference"))]
     pub vms_board_reference: ::std::vec::Vec<TSignalGroupVmsBoardReference>,
     #[cfg_attr(feature = "serde", serde(rename = "_OpenDriveElement"))]
     pub open_drive_element: OpenDriveElement,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3837,7 +6035,14 @@ pub struct TSignalsSemantics {
     pub supplementary_environment: ::std::vec::Vec<TSignalsSemanticsSupplementaryEnvironment>,
     #[cfg_attr(feature = "serde", serde(default, rename = "supplementaryExplanatory"))]
     pub supplementary_explanatory: ::std::vec::Vec<TSignalsSemanticsSupplementaryExplanatory>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3850,9 +6055,19 @@ pub struct TSignalsSemanticsAnimal;
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsLane {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<ESignalsSemanticsLane>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3862,7 +6077,14 @@ pub struct TSignalsSemanticsLane {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsParking {
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3878,9 +6100,19 @@ pub struct TSignalsSemanticsPerson {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsPriority {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<ESignalsSemanticsPriority>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3890,7 +6122,14 @@ pub struct TSignalsSemanticsPriority {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsProhibited {
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3906,7 +6145,14 @@ pub struct TSignalsSemanticsProhibited {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsRouting {
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3916,13 +6162,29 @@ pub struct TSignalsSemanticsRouting {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsSpeed {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<ESignalsSemanticsSpeed>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@value"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@value")
+    )]
     pub value: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@unit"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@unit")
+    )]
     pub unit: ::core::option::Option<EUnitSpeed>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3932,7 +6194,14 @@ pub struct TSignalsSemanticsSpeed {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsStreetname {
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3942,7 +6211,14 @@ pub struct TSignalsSemanticsStreetname {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsSupplementaryAllows {
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3958,13 +6234,29 @@ pub struct TSignalsSemanticsSupplementaryAllows {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsSupplementaryDistance {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<ESignalsSemanticsSupplementaryDistance>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@value"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@value")
+    )]
     pub value: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@unit"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@unit")
+    )]
     pub unit: ::core::option::Option<EUnitDistance>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3974,9 +6266,19 @@ pub struct TSignalsSemanticsSupplementaryDistance {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsSupplementaryEnvironment {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<ESignalsSemanticsSupplementaryEnvironment>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3986,7 +6288,14 @@ pub struct TSignalsSemanticsSupplementaryEnvironment {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsSupplementaryExplanatory {
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -3996,7 +6305,14 @@ pub struct TSignalsSemanticsSupplementaryExplanatory {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsSupplementaryProhibits {
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -4012,11 +6328,24 @@ pub struct TSignalsSemanticsSupplementaryProhibits {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsSupplementaryTime {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<ESignalsSemanticsSupplementaryTime>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@value"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@value")
+    )]
     pub value: ::core::option::Option<::core::primitive::f64>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -4026,7 +6355,14 @@ pub struct TSignalsSemanticsSupplementaryTime {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsTourist {
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -4042,7 +6378,14 @@ pub struct TSignalsSemanticsVehicle {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TSignalsSemanticsWarning {
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -4056,11 +6399,21 @@ pub struct TStation {
     pub name: ::std::string::String,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@type"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@type")
+    )]
     pub type_: ::core::option::Option<EStationType>,
     #[cfg_attr(feature = "serde", serde(default, rename = "platform"))]
     pub platform: ::std::vec::Vec<TStationPlatform>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -4070,13 +6423,23 @@ pub struct TStation {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct TStationPlatform {
-    #[cfg_attr(feature = "serde", serde(default, rename = "@name"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@name")
+    )]
     pub name: ::core::option::Option<::std::string::String>,
     #[cfg_attr(feature = "serde", serde(rename = "@id"))]
     pub id: ::std::string::String,
     #[cfg_attr(feature = "serde", serde(default, rename = "segment"))]
     pub segment: ::std::vec::Vec<TStationPlatformSegment>,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -4094,7 +6457,14 @@ pub struct TStationPlatformSegment {
     pub s_end: ::core::primitive::f64,
     #[cfg_attr(feature = "serde", serde(rename = "@side"))]
     pub side: EStationPlatformSegmentSide,
-    #[cfg_attr(feature = "serde", serde(default, rename = "dataQuality"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            skip_serializing_if = "Option::is_none",
+            default,
+            rename = "dataQuality"
+        )
+    )]
     pub data_quality: ::core::option::Option<TDataQuality>,
     #[cfg_attr(feature = "serde", serde(default, rename = "include"))]
     pub include: ::std::vec::Vec<TInclude>,
@@ -4106,7 +6476,10 @@ pub struct TStationPlatformSegment {
 pub struct TUserData {
     #[cfg_attr(feature = "serde", serde(rename = "@code"))]
     pub code: ::std::string::String,
-    #[cfg_attr(feature = "serde", serde(default, rename = "@value"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "Option::is_none", default, rename = "@value")
+    )]
     pub value: ::core::option::Option<::std::string::String>,
 }
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
